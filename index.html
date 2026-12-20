@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-58H94WWH');</script>
+<!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Track where each of the 49 Nebraska senators stands on a bill and see the count against the votes you need. Your counts are saved only in your browser.">
+<title>Whip Sheet - track vote counts on a bill</title>
+<style>
+:root{--bg:#f3f4f6;--panel:#fff;--line:#d5d9e0;--fg:#1a2230;--muted:#5b6676;--accent:#1f4e8c;
+--y-bg:#1b6e3f;--y-fg:#fff;--ly-bg:#cfe9d8;--ly-fg:#14452a;--u-bg:#e3e6eb;--u-fg:#2a3340;--ln-bg:#f5d7cf;--ln-fg:#6b2314;--n-bg:#a33a22;--n-fg:#fff;--x-bg:#c5cad3;
+--ok:#14602f;--near:#7a4b00;--short:#8c2a14}
+:root[data-theme="dark"]{--bg:#15181d;--panel:#1e232b;--line:#343b46;--fg:#e6e9ef;--muted:#99a3b3;--accent:#6ea2e8;
+--y-bg:#2f9462;--y-fg:#06190f;--ly-bg:#24523a;--ly-fg:#c4ead3;--u-bg:#343b46;--u-fg:#e6e9ef;--ln-bg:#5a2a20;--ln-fg:#f3cfc6;--n-bg:#e0775f;--n-fg:#1f0a05;--x-bg:#4a5260;
+--ok:#7fd6a2;--near:#f0c26b;--short:#f2a08c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15181d;--panel:#1e232b;--line:#343b46;--fg:#e6e9ef;--muted:#99a3b3;--accent:#6ea2e8;
+--y-bg:#2f9462;--y-fg:#06190f;--ly-bg:#24523a;--ly-fg:#c4ead3;--u-bg:#343b46;--u-fg:#e6e9ef;--ln-bg:#5a2a20;--ln-fg:#f3cfc6;--n-bg:#e0775f;--n-fg:#1f0a05;--x-bg:#4a5260;
+--ok:#7fd6a2;--near:#f0c26b;--short:#f2a08c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:980px;margin:0 auto;padding:32px 16px 64px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 8px}
+h1{margin:0;font-size:26px}
+h2{margin:0 0 8px;font-size:16px}
+p{margin:0 0 12px}
+.muted{color:var(--muted);font-size:14px}
+a{color:var(--accent)}
+button,select,input{font:inherit;color:var(--fg)}
+.btn,.theme-btn{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:7px 12px;font-size:14px;line-height:1.2;cursor:pointer;min-height:36px}
+.btn:hover,.theme-btn:hover{border-color:var(--accent)}
+dialog{border:1px solid var(--line);border-radius:12px;padding:0;background:var(--panel);color:var(--fg);max-width:min(440px,calc(100vw - 32px));width:100%}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.dlg-form{padding:18px 20px;margin:0}
+.dlg-form h2{font-size:18px;margin:0 0 8px}
+.dlg-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}
+.btn.danger{background:var(--n-bg);color:var(--n-fg);border-color:var(--n-bg);font-weight:600}
+.btn:focus-visible,.sb:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 14px}
+.row-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row-controls label{font-size:14px;color:var(--muted)}
+input[type=text],input[type=search],input[type=number],select{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px;min-height:36px;font-size:14px;color:var(--fg)}
+#countName{flex:1 1 180px;min-width:140px}
+#countSel{max-width:100%}
+.warn{border-color:var(--near);color:var(--near);font-size:14px}
+#msg{min-height:22px;font-size:14px;color:var(--muted);margin:0 0 8px}
+.bar{display:flex;height:22px;border-radius:6px;overflow:hidden;border:1px solid var(--line);background:var(--x-bg)}
+.bar span{display:block;height:100%;border-right:1px solid var(--panel)}
+.seg-y{background:var(--y-bg)}.seg-ly{background:var(--ly-bg)}.seg-u{background:var(--u-bg)}.seg-ln{background:var(--ln-bg)}.seg-n{background:var(--n-bg)}.seg-x{background:var(--x-bg)}
+.legend{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
+.legend li{display:flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid var(--line)}
+.thr{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:14px}
+.tbox{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--bg)}
+.tbox h3{margin:0;font-size:15px}
+.tbox .muted{font-size:13px;margin:0 0 6px}
+.need{display:flex;align-items:center;gap:8px;font-size:14px;margin:0 0 6px}
+.need input{width:72px}
+.tline{font-size:14px;margin:0}
+.tstat{font-weight:600;font-size:14px;margin:6px 0 0}
+.tstat.ok{color:var(--ok)}.tstat.near{color:var(--near)}.tstat.short{color:var(--short)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.toolbar input[type=search]{flex:1 1 200px;min-width:160px}
+.spacer{flex:1 1 auto}
+#list{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(210px,1.1fr) auto minmax(150px,1fr);gap:10px 14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.who{display:flex;align-items:center;gap:10px;min-width:0}
+.dist{flex:0 0 34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600}
+.info{min-width:0}
+.name{font-weight:600}
+.sub{font-size:13px;color:var(--muted)}
+.nameedit{width:100%}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.sb{background:transparent;border:1px solid var(--line);border-radius:7px;padding:6px 9px;font-size:13px;line-height:1.2;cursor:pointer;min-height:36px}
+.sb:hover{border-color:var(--accent)}
+.sb.on.pos-y{background:var(--y-bg);color:var(--y-fg);border-color:var(--y-bg)}
+.sb.on.pos-ly{background:var(--ly-bg);color:var(--ly-fg);border-color:var(--ly-fg)}
+.sb.on.pos-u{background:var(--u-bg);color:var(--u-fg);border-color:var(--u-fg)}
+.sb.on.pos-ln{background:var(--ln-bg);color:var(--ln-fg);border-color:var(--ln-fg)}
+.sb.on.pos-n{background:var(--n-bg);color:var(--n-fg);border-color:var(--n-bg)}
+.sb.on{font-weight:600}
+.note{width:100%}
+.pos-print,.note-print,.print-head,.need-print{display:none}
+#printBy:empty{display:none}
+.empty{padding:20px;text-align:center;color:var(--muted)}
+.foot{margin-top:24px;font-size:13px;color:var(--muted)}
+@media (max-width:760px){.row{grid-template-columns:1fr}input[type=text],input[type=search],input[type=number],select{font-size:16px}}
+@page{margin:.6in}
+@media print{
+:root,:root[data-theme="dark"],:root:not([data-theme="light"]){--bg:#fff;--panel:#fff;--line:#999;--fg:#000;--muted:#333;--y-bg:#1b6e3f;--ly-bg:#cfe9d8;--u-bg:#e3e6eb;--ln-bg:#f5d7cf;--n-bg:#a33a22;--x-bg:#c5cad3;--ok:#000;--near:#000;--short:#000}
+body{background:#fff;color:#000;font-size:10.5pt}
+main{max-width:none;padding:0}
+h1{font-size:18pt}
+.theme-btn,.toolbar,#msg,.seg,.note,.noprint,.need input,.warn,.foot,#editHint{display:none!important}
+.print-head{display:block;margin:0 0 8px;font-size:12pt}
+.panel{padding:8px 10px;margin:0 0 8px;break-inside:avoid}
+.thr{gap:8px;margin-top:8px}
+.tbox{padding:6px 8px}
+.bar span,.sw{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.need-print{display:inline;font-weight:600}
+#list{gap:0}
+.row{grid-template-columns:2.2fr 1fr 2.4fr;border:0;border-bottom:1px solid #bbb;border-radius:0;padding:3px 4px;gap:6px;break-inside:avoid}
+.dist{display:inline;flex:none;width:auto;height:auto;min-width:22px;border:0;background:none;font-weight:400;color:#333;font-size:10pt}
+.who{gap:4px}
+.name{font-weight:600}
+.pos-print{display:block;font-weight:600}
+.note-print{display:block;font-size:9.5pt}
+}
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-58H94WWH"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<main>
+<div class="top">
+<h1>Whip Sheet</h1>
+<button id="theme" class="theme-btn" type="button" aria-label="Switch color theme">Night mode</button>
+</div>
+<div id="storewarn" class="panel warn" hidden>This browser is blocking storage, so your entries will be lost when you close the page. Use Backup before you leave.</div>
+
+<div class="panel noprint">
+<div class="row-controls">
+<label for="countSel">Count</label>
+<select id="countSel"></select>
+<label for="countName" class="muted">Name</label>
+<input id="countName" type="text" maxlength="80" aria-label="Name of this count">
+<button id="newCount" class="btn" type="button">New count</button>
+<button id="dupCount" class="btn" type="button">Duplicate</button>
+<button id="delCount" class="btn" type="button">Delete count</button>
+</div>
+<p class="muted" style="margin:8px 0 0">Keep one count per bill, or copy a count to try a what-if. Click a position again to clear it.</p>
+</div>
+
+<div class="print-head"><strong id="printName"></strong> &mdash; <span id="printDate"></span><div id="printBy"></div></div>
+
+<div class="panel" id="summary">
+<h2>Where the count stands</h2>
+<div class="bar" id="bar" aria-hidden="true"></div>
+<ul class="legend" id="legend"></ul>
+<div class="thr" id="thr"></div>
+<p class="muted noprint" style="margin:10px 0 0">The numbers needed are editable. Confirm them against the current rules of the Legislature and the state constitution. "Blocks at" is how many senators voting no, or not voting, stop the vote.
+<button id="resetTh" class="btn" type="button" style="margin-left:8px" title="Sets the votes needed back to 25, 30 and 33">Restore default vote numbers</button></p>
+</div>
+
+<div id="msg" role="status" aria-live="polite"></div>
+
+<div class="toolbar">
+<input id="q" type="search" placeholder="Search name, district or notes" aria-label="Search senators">
+<select id="flt" aria-label="Filter by position">
+<option value="all">All senators</option>
+<option value="notyes">Not a firm yes</option>
+<option value="x">Unknown</option>
+<option value="y">Yes</option>
+<option value="ly">Lean yes</option>
+<option value="u">Undecided</option>
+<option value="ln">Lean no</option>
+<option value="n">No</option>
+<option value="notes">Has notes</option>
+</select>
+<label for="nameMode" class="muted">Names</label>
+<select id="nameMode" aria-label="Name format">
+<option value="fl">First Last</option>
+<option value="lf">Last, First</option>
+<option value="l">Last (initial if shared)</option>
+</select>
+<label for="sortMode" class="muted">Sort</label>
+<select id="sortMode" aria-label="Sort order">
+<option value="d">By district</option>
+<option value="az">Roll call order</option>
+<option value="za">Reverse roll call</option>
+</select>
+<span id="shown" class="muted"></span>
+<span class="spacer"></span>
+<button id="editRoster" class="btn" type="button" aria-pressed="false">Edit roster</button>
+<button id="resetRoster" class="btn" type="button" hidden>Restore original names</button>
+</div>
+
+<p id="editHint" class="muted" hidden>Type each name as "First Last". For a last name of two words, type it as "Pansing Brooks, Patty".</p>
+<div id="list"></div>
+
+<div class="panel noprint" style="margin-top:14px">
+<h2>Save and share</h2>
+<div class="row-controls" style="margin:0 0 6px">
+<label for="byName">Prepared by</label>
+<input id="byName" type="text" maxlength="80" placeholder="Your name or organization" style="flex:1 1 150px;min-width:0">
+</div>
+<p class="muted" style="margin:0 0 10px">Optional. Shown at the top of printouts and at the top of the CSV, so anyone you share a count with can see where it came from.</p>
+<div class="row-controls">
+<button id="csv" class="btn" type="button">Download CSV</button>
+<button id="print" class="btn" type="button">Print</button>
+<button id="backup" class="btn" type="button">Backup all counts</button>
+<label class="btn" for="restoreFile" style="display:inline-block">Restore from backup</label>
+<input id="restoreFile" type="file" accept=".json,application/json" hidden>
+<button id="resetCount" class="btn" type="button">Clear this count</button>
+</div>
+<p class="muted" style="margin:8px 0 0">Your counts live only in this browser on this computer. Clearing site data erases them, so use Backup now and then. Restore adds the counts from a backup file and keeps the ones you already have.</p>
+</div>
+
+<p class="foot">A tracking aid only. Positions are whatever you record; nothing here is looked up or verified. Trust at your own peril: a firm yes is only firm until the roll call.</p>
+<p class="foot">Whip Sheet is part of <a href="https://cameronstoolkit.com/" rel="noopener">Cameron's Toolkit</a>.</p>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlgTitle" aria-describedby="dlgBody">
+<form method="dialog" class="dlg-form">
+<h2 id="dlgTitle"></h2>
+<p id="dlgBody"></p>
+<div class="dlg-actions">
+<button id="dlgCancel" class="btn" type="submit" value="cancel">Cancel</button>
+<button id="dlgOk" class="btn danger" type="submit" value="ok"></button>
+</div>
+</form>
+</dialog>
+
+<script>
+(function(){
+"use strict";
+
+/* district, first name, last name */
+var ROSTER=[
+[1,"Bob","Hallstrom"],
+[2,"Dean","Helmick"],
+[3,"Victor","Rountree"],
+[4,"Cindy","Maxwell-Ostdiek"],
+[5,"Margo","Juarez"],
+[6,"Patrick","Leahy"],
+[7,"Dunixi","Guereca"],
+[8,"Erin","Feichtinger"],
+[9,"John","Cavanaugh"],
+[10,"Cindy","Johnson"],
+[11,"Terrell","McKinney"],
+[12,"Christy","Knorr"],
+[13,"Ashlei","Spivey"],
+[14,"Bill","Bowes"],
+[15,"Dave","Wordekemper"],
+[16,"Ted","Japp"],
+[17,"Glen","Meyer"],
+[18,"Jess","Goldoni"],
+[19,"Robert","Dover"],
+[20,"John","Fredrickson"],
+[21,"Beau","Ballard"],
+[22,"Dawson","Brunswick"],
+[23,"Jared","Storm"],
+[24,"Jana","Hughes"],
+[25,"Carolyn","Bosn"],
+[26,"George","Dungan"],
+[27,"Jason","Prokop"],
+[28,"Patty","Pansing Brooks"],
+[29,"Eliot","Bostar"],
+[30,"Cally","Ideus"],
+[31,"Kathleen","Kauth"],
+[32,"Mark","Schoenrock"],
+[33,"Dan","Lonowski"],
+[34,"Loren","Lippincott"],
+[35,"Dan","Quick"],
+[36,"Rick","Holdcroft"],
+[37,"Stan","Clouse"],
+[38,"Tim","Anderson"],
+[39,"Tony","Sorrentino"],
+[40,"Barry","DeKay"],
+[41,"Joe","Johnson"],
+[42,"Mike","Jacobson"],
+[43,"Tanya","Storer"],
+[44,"Teresa","Ibach"],
+[45,"Rita","Sanders"],
+[46,"Danielle","Conrad"],
+[47,"Paul","Strommen"],
+[48,"Brian","Hardin"],
+[49,"Bob","Andersen"]
+];
+var TOTAL=ROSTER.length;
+var POS=[
+{k:"y",label:"Yes"},{k:"ly",label:"Lean yes"},{k:"u",label:"Undecided"},{k:"ln",label:"Lean no"},{k:"n",label:"No"}
+];
+var LABEL={y:"Yes",ly:"Lean yes",u:"Undecided",ln:"Lean no",n:"No",x:"Unknown"};
+var ORDER=["y","ly","u","ln","n","x"];
+var VALID={y:1,ly:1,u:1,ln:1,n:1};
+var TH_DEFAULT={pass:25,three5:30,cloture:33};
+var TH_INFO=[
+{key:"pass",title:"Passage",note:"A majority of the members elected"},
+{key:"three5",title:"Three-fifths",note:"Veto override, constitutional amendments"},
+{key:"cloture",title:"Cloture and emergency clause",note:"Two-thirds of the members elected"}
+];
+
+var KEY="whipsheet.v1",RKEY="whipsheet.roster.v1",TKEY="whipsheet.thresholds.v1",THEMEKEY="whipsheet.theme",NKEY="whipsheet.names",SKEY="whipsheet.sort",BYKEY="whipsheet.by";
+var mem={},storageOK=true;
+function sget(k){try{return window.localStorage.getItem(k);}catch(e){storageOK=false;return mem[k]===undefined?null:mem[k];}}
+function sset(k,v){mem[k]=v;try{window.localStorage.setItem(k,v);}catch(e){storageOK=false;}}
+
+function $(id){return document.getElementById(id);}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined&&text!==null)e.textContent=text;return e;}
+function newId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+function parse(raw){if(!raw)return null;try{return JSON.parse(raw);}catch(e){return null;}}
+
+/* ---------- data ---------- */
+function newCount(name){return {id:newId(),name:name,pos:{},notes:{}};}
+function sanitizeCount(c){
+  if(!c||typeof c!=="object")return null;
+  var out=newCount(typeof c.name==="string"&&c.name.trim()?c.name.slice(0,80):"Restored count");
+  var d;
+  for(d=1;d<=TOTAL;d++){
+    if(c.pos&&typeof c.pos==="object"&&typeof c.pos[d]==="string"&&VALID[c.pos[d]]===1)out.pos[d]=c.pos[d];
+    if(c.notes&&typeof c.notes==="object"&&typeof c.notes[d]==="string"&&c.notes[d])out.notes[d]=c.notes[d].slice(0,500);
+  }
+  return out;
+}
+function sanitizeRoster(r){
+  var out={},d;
+  if(!r||typeof r!=="object")return out;
+  for(d=1;d<=TOTAL;d++){if(typeof r[d]==="string"&&r[d].trim())out[d]=r[d].trim().slice(0,80);}
+  return out;
+}
+function loadState(){
+  var s=parse(sget(KEY)),counts=[],i,c;
+  if(s&&Array.isArray(s.counts)){
+    for(i=0;i<s.counts.length;i++){
+      c=sanitizeCount(s.counts[i]);
+      if(c){if(typeof s.counts[i].id==="string"&&s.counts[i].id)c.id=s.counts[i].id;counts.push(c);}
+    }
+  }
+  if(!counts.length)counts.push(newCount("Count 1"));
+  var cur=counts[0].id;
+  if(s&&typeof s.current==="string"){for(i=0;i<counts.length;i++){if(counts[i].id===s.current)cur=s.current;}}
+  return {counts:counts,current:cur};
+}
+function loadThresholds(){
+  var t=parse(sget(TKEY)),out={},k;
+  for(k in TH_DEFAULT){
+    var v=t&&typeof t[k]==="number"?Math.round(t[k]):TH_DEFAULT[k];
+    out[k]=Math.min(TOTAL,Math.max(1,v));
+  }
+  return out;
+}
+var state=loadState();
+var roster=sanitizeRoster(parse(sget(RKEY)));
+var thresholds=loadThresholds();
+var editRoster=false;
+var byName=(function(){var v=sget(BYKEY);return typeof v==="string"?v.slice(0,80):"";})();
+var sortMode=(function(){var v=sget(SKEY);return v==="az"||v==="za"?v:"d";})();
+var nameMode=(function(){var v=sget(NKEY);return v==="lf"||v==="l"?v:"fl";})();
+
+function persist(){sset(KEY,JSON.stringify(state));}
+function saveRoster(){sset(RKEY,JSON.stringify(roster));}
+function saveThresholds(){sset(TKEY,JSON.stringify(thresholds));}
+function cur(){var i;for(i=0;i<state.counts.length;i++){if(state.counts[i].id===state.current)return state.counts[i];}return state.counts[0];}
+var SUFFIX=/^(jr\.?|sr\.?|ii|iii|iv|v)$/i;
+var PARTICLE=/^(von|van|der|den|de|del|della|di|du|la|le|st\.?)$/i;
+function parseName(str){
+  var s=String(str).trim(),p={first:"",last:"",suffix:""},c=s.indexOf(","),tk,i;
+  if(c>0){
+    p.last=s.slice(0,c).trim();
+    tk=s.slice(c+1).trim().split(/\s+/);
+    if(tk.length>1&&SUFFIX.test(tk[tk.length-1]))p.suffix=tk.pop();
+    p.first=tk.join(" ");
+    return p;
+  }
+  tk=s.split(/\s+/);
+  if(tk.length>2&&SUFFIX.test(tk[tk.length-1]))p.suffix=tk.pop();
+  if(tk.length===1){p.last=tk[0];return p;}
+  i=tk.length-1;
+  while(i>1&&PARTICLE.test(tk[i-1]))i--;
+  p.last=tk.slice(i).join(" ");p.first=tk.slice(0,i).join(" ");
+  return p;
+}
+function defaultName(d){return ROSTER[d-1][1]+" "+ROSTER[d-1][2];}
+function parts(d){return roster[d]?parseName(roster[d]):{first:ROSTER[d-1][1],last:ROSTER[d-1][2],suffix:""};}
+function fmtFL(p){return (p.first?p.first+" ":"")+p.last+(p.suffix?" "+p.suffix:"");}
+function fmtLF(p){return p.last+(p.first?", "+p.first:"")+(p.suffix?" "+p.suffix:"");}
+function oneEdit(a,b){
+  var la=a.length,lb=b.length,i=0,j=0,edits=0;
+  if(Math.abs(la-lb)>1)return false;
+  while(i<la&&j<lb){
+    if(a.charAt(i)===b.charAt(j)){i++;j++;continue;}
+    if(++edits>1)return false;
+    if(la===lb){i++;j++;}else if(la>lb)i++;else j++;
+  }
+  return edits+(la-i)+(lb-j)<=1;
+}
+function alike(a,b){
+  a=a.toLowerCase();b=b.toLowerCase();
+  if(a===b)return true;
+  return a.length>=6&&b.length>=6&&oneEdit(a,b);
+}
+function nameIndex(){
+  var shared={},clash={},ps=[],d,e,a,b;
+  for(d=1;d<=TOTAL;d++)ps[d]=parts(d);
+  for(d=1;d<=TOTAL;d++){
+    for(e=d+1;e<=TOTAL;e++){
+      a=ps[d];b=ps[e];
+      if(alike(a.last,b.last)){
+        shared[d]=shared[e]=true;
+        if(a.first.charAt(0).toLowerCase()===b.first.charAt(0).toLowerCase())clash[d]=clash[e]=true;
+      }
+    }
+  }
+  return {shared:shared,clash:clash};
+}
+function fmtL(d,p,ix){
+  if(!ix.shared[d]||!p.first)return p.last;
+  if(ix.clash[d])return fmtLF(p);
+  return p.last+", "+p.first.charAt(0).toUpperCase()+".";
+}
+function orderedRoster(){
+  var list=ROSTER.slice();
+  if(sortMode==="az"||sortMode==="za")list.sort(function(a,b){
+    var pa=parts(a[0]),pb=parts(b[0]),o={sensitivity:"base"};
+    return pa.last.localeCompare(pb.last,undefined,o)||pa.first.localeCompare(pb.first,undefined,o)||a[0]-b[0];
+  });
+  if(sortMode==="za")list.reverse();
+  return list;
+}
+function shownName(d,ix){
+  var p=parts(d);
+  if(nameMode==="lf")return fmtLF(p);
+  if(nameMode==="l")return fmtL(d,p,ix);
+  return fmtFL(p);
+}
+function posLabel(p){return p?LABEL[p]:"-";}
+
+/* ---------- messages ---------- */
+var msgTimer=null;
+function msg(text){
+  var m=$("msg");m.textContent=text;
+  clearTimeout(msgTimer);
+  msgTimer=setTimeout(function(){m.textContent="";},7000);
+}
+
+/* ---------- theme ---------- */
+function isDark(){
+  var t=document.documentElement.getAttribute("data-theme");
+  if(t==="dark")return true;
+  if(t==="light")return false;
+  return !!(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);
+}
+function themeLabel(){$("theme").textContent=isDark()?"Day mode":"Night mode";}
+(function(){
+  var t=sget(THEMEKEY);
+  if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);
+  themeLabel();
+  $("theme").addEventListener("click",function(){
+    var next=isDark()?"light":"dark";
+    document.documentElement.setAttribute("data-theme",next);
+    sset(THEMEKEY,next);themeLabel();
+  });
+})();
+
+/* ---------- counts ---------- */
+function renderCounts(){
+  var sel=$("countSel"),i,o;
+  sel.textContent="";
+  for(i=0;i<state.counts.length;i++){
+    o=document.createElement("option");
+    o.value=state.counts[i].id;o.textContent=state.counts[i].name||"Untitled";
+    if(state.counts[i].id===state.current)o.selected=true;
+    sel.appendChild(o);
+  }
+  $("countName").value=cur().name;
+}
+function renderAll(){renderCounts();renderSummary();renderRows();}
+
+/* ---------- summary ---------- */
+function tally(c){
+  var t={y:0,ly:0,u:0,ln:0,n:0,x:0},d,p;
+  for(d=1;d<=TOTAL;d++){p=c.pos[d];if(p&&VALID[p]===1)t[p]++;else t.x++;}
+  return t;
+}
+function statusFor(need,yes,lean){
+  if(yes>=need)return {cls:"ok",text:"Reached with firm yes votes"};
+  if(lean>=need)return {cls:"near",text:"Within reach: "+(need-yes)+" more firm yes needed"};
+  return {cls:"short",text:"Short by "+(need-lean)+" even if every lean comes yes"};
+}
+function renderSummary(){
+  var c=cur(),t=tally(c),bar=$("bar"),lg=$("legend"),thr=$("thr");
+  bar.textContent="";lg.textContent="";thr.textContent="";
+  ORDER.forEach(function(k){
+    if(t[k]){var s=el("span","seg-"+k);s.style.width=(t[k]/TOTAL*100)+"%";bar.appendChild(s);}
+    var li=el("li");
+    li.appendChild(el("span","sw seg-"+k));
+    li.appendChild(document.createTextNode(LABEL[k]+" "));
+    li.appendChild(el("strong",null,String(t[k])));
+    lg.appendChild(li);
+  });
+  TH_INFO.forEach(function(info){
+    var need=thresholds[info.key],yes=t.y,lean=t.y+t.ly,opp=t.n+t.ln,st=statusFor(need,yes,lean);
+    var box=el("div","tbox");
+    box.appendChild(el("h3",null,info.title));
+    box.appendChild(el("p","muted",info.note));
+    var nd=el("div","need");
+    var lab=el("label",null,"Votes needed");
+    var inp=el("input");inp.type="number";inp.min="1";inp.max=String(TOTAL);inp.value=String(need);
+    inp.id="need-"+info.key;lab.setAttribute("for",inp.id);
+    inp.setAttribute("data-key",info.key);
+    nd.appendChild(lab);nd.appendChild(inp);nd.appendChild(el("span","need-print",String(need)));box.appendChild(nd);
+    box.appendChild(el("p","tline","Firm yes: "+yes+" \u00b7 With leans: "+lean));
+    box.appendChild(el("p","tline","Opposed (no + lean no): "+opp+" \u00b7 Blocks at "+(TOTAL-need+1)));
+    box.appendChild(el("p","tstat "+st.cls,st.text));
+    thr.appendChild(box);
+  });
+}
+
+/* ---------- rows ---------- */
+function buildRow(r,d,name,p,note){
+  var row=el("div","row");row.setAttribute("data-d",String(d));
+  var who=el("div","who");
+  var dist=el("span","dist",String(d));dist.title="District "+d;dist.setAttribute("aria-label","District "+d);
+  var info=el("div","info");
+  if(editRoster){
+    var ne=el("input","nameedit");ne.type="text";ne.value=roster[d]||defaultName(d);ne.maxLength=80;
+    ne.setAttribute("aria-label","Name for district "+d);ne.setAttribute("data-d",String(d));
+    info.appendChild(ne);
+  }else{
+    info.appendChild(el("div","name",name));
+  }
+  who.appendChild(dist);who.appendChild(info);
+  var seg=el("div","seg");seg.setAttribute("role","group");seg.setAttribute("aria-label","Position of "+name);
+  POS.forEach(function(o){
+    var b=el("button","sb pos-"+o.k+(p===o.k?" on":""),o.label);
+    b.type="button";b.setAttribute("data-k",o.k);b.setAttribute("data-d",String(d));
+    b.setAttribute("aria-pressed",p===o.k?"true":"false");
+    seg.appendChild(b);
+  });
+  var tail=el("div");
+  var n=el("input","note");n.type="text";n.maxLength=500;n.placeholder="Notes";n.value=note;
+  n.setAttribute("aria-label","Notes for "+name);n.setAttribute("data-d",String(d));
+  tail.appendChild(n);tail.appendChild(el("div","note-print",note));
+  row.appendChild(who);
+  var mid=el("div");mid.appendChild(seg);mid.appendChild(el("span","pos-print",posLabel(p)));
+  row.appendChild(mid);row.appendChild(tail);
+  return row;
+}
+function renderRows(){
+  var c=cur(),q=$("q").value.trim().toLowerCase(),f=$("flt").value,list=$("list"),shown=0,ix=nameIndex();
+  var frag=document.createDocumentFragment();
+  orderedRoster().forEach(function(r){
+    var d=r[0],name=shownName(d,ix),p=c.pos[d]||"",note=c.notes[d]||"";
+    if(f==="x"){if(p)return;}
+    else if(f==="notyes"){if(p==="y")return;}
+    else if(f==="notes"){if(!note)return;}
+    else if(f!=="all"){if(p!==f)return;}
+    if(q){var pp=parts(d),hay=(d+" "+fmtFL(pp)+" "+fmtLF(pp)+" "+note).toLowerCase();if(hay.indexOf(q)<0)return;}
+    shown++;
+    frag.appendChild(buildRow(r,d,name,p,note));
+  });
+  list.textContent="";
+  if(!shown)list.appendChild(el("div","empty panel","No senators match."));
+  else list.appendChild(frag);
+  $("shown").textContent="Showing "+shown+" of "+TOTAL;
+  $("printName").textContent=c.name;
+}
+
+/* ---------- events: list ---------- */
+$("list").addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest("button.sb"):null;
+  if(!b)return;
+  var d=b.getAttribute("data-d"),k=b.getAttribute("data-k"),c=cur(),row=b.closest(".row"),cp,btns,i;
+  if(c.pos[d]===k)delete c.pos[d];else c.pos[d]=k;
+  persist();
+  cp=c.pos[d]||"";
+  btns=row.querySelectorAll("button.sb");
+  for(i=0;i<btns.length;i++){
+    var on=btns[i].getAttribute("data-k")===cp;
+    btns[i].classList.toggle("on",on);
+    btns[i].setAttribute("aria-pressed",on?"true":"false");
+  }
+  row.querySelector(".pos-print").textContent=posLabel(cp);
+  renderSummary();
+});
+$("list").addEventListener("input",function(e){
+  var t=e.target;
+  if(!t.classList.contains("note"))return;
+  var d=t.getAttribute("data-d"),c=cur(),row=t.closest(".row");
+  if(t.value)c.notes[d]=t.value;else delete c.notes[d];
+  row.querySelector(".note-print").textContent=t.value;
+  persist();
+});
+$("list").addEventListener("change",function(e){
+  var t=e.target;
+  if(!t.classList.contains("nameedit"))return;
+  var d=+t.getAttribute("data-d"),v=t.value.trim();
+  if(!v||v===defaultName(d)){delete roster[d];t.value=defaultName(d);}else roster[d]=v;
+  saveRoster();
+});
+$("q").addEventListener("input",renderRows);
+$("flt").addEventListener("change",renderRows);
+$("sortMode").value=sortMode;
+$("sortMode").addEventListener("change",function(){sortMode=(this.value==="az"||this.value==="za")?this.value:"d";sset(SKEY,sortMode);renderRows();});
+$("nameMode").value=nameMode;
+$("nameMode").addEventListener("change",function(){nameMode=this.value;sset(NKEY,nameMode);renderRows();});
+
+/* ---------- events: thresholds ---------- */
+$("thr").addEventListener("change",function(e){
+  var t=e.target,key=t.getAttribute&&t.getAttribute("data-key");
+  if(!key)return;
+  var v=Math.round(Number(t.value));
+  if(!isFinite(v)||v<1)v=TH_DEFAULT[key];
+  thresholds[key]=Math.min(TOTAL,v);
+  saveThresholds();renderSummary();
+});
+confirmButton($("resetTh"),function(){
+  return ["Restore the default vote numbers?","This sets the votes needed back to "+TH_DEFAULT.pass+" for passage, "+TH_DEFAULT.three5+" for three-fifths, and "+TH_DEFAULT.cloture+" for cloture and the emergency clause. Your counts are not affected.","Restore numbers"];
+},function(){
+  var k;for(k in TH_DEFAULT)thresholds[k]=TH_DEFAULT[k];
+  saveThresholds();renderSummary();msg("Default vote numbers restored.");
+});
+
+/* ---------- events: counts ---------- */
+function confirmAction(title,body,okLabel,action){
+  var dlg=$("dlg");
+  if(!dlg||typeof dlg.showModal!=="function"){if(window.confirm(title+"\n\n"+body))action();return;}
+  $("dlgTitle").textContent=title;$("dlgBody").textContent=body;$("dlgOk").textContent=okLabel;
+  dlg.returnValue="";
+  function done(){dlg.removeEventListener("close",done);if(dlg.returnValue==="ok")action();}
+  dlg.addEventListener("close",done);
+  dlg.showModal();
+  $("dlgCancel").focus();
+}
+$("dlg").addEventListener("click",function(e){if(e.target===this)this.close();});
+function confirmButton(btn,spec,action){
+  btn.addEventListener("click",function(){var t=spec();confirmAction(t[0],t[1],t[2],action);});
+}
+$("countSel").addEventListener("change",function(){state.current=this.value;persist();renderAll();});
+$("countName").addEventListener("input",function(){
+  var c=cur(),opts=$("countSel").options,i;
+  c.name=this.value;persist();
+  for(i=0;i<opts.length;i++){if(opts[i].value===c.id)opts[i].textContent=c.name||"Untitled";}
+  $("printName").textContent=c.name;
+});
+$("newCount").addEventListener("click",function(){
+  var c=newCount("New count");state.counts.push(c);state.current=c.id;persist();renderAll();
+  var n=$("countName");n.focus();n.select();
+});
+$("dupCount").addEventListener("click",function(){
+  var src=cur(),c=sanitizeCount(src);
+  c.name=(src.name||"Count")+" (copy)";
+  state.counts.push(c);state.current=c.id;persist();renderAll();msg("Copied. You are now on the copy.");
+});
+confirmButton($("delCount"),function(){
+  var n=cur().name||"this count";
+  return ["Delete \""+n+"\"?","This removes the count along with all of its positions and notes. It cannot be undone.","Delete count"];
+},function(){
+  var id=state.current,i;
+  state.counts=state.counts.filter(function(c){return c.id!==id;});
+  if(!state.counts.length)state.counts.push(newCount("Count 1"));
+  state.current=state.counts[0].id;
+  persist();renderAll();msg("Count deleted.");
+});
+confirmButton($("resetCount"),function(){
+  var n=cur().name||"this count";
+  return ["Clear \""+n+"\"?","This erases every position and note in this count and sets all 49 senators back to unknown. The count itself stays. It cannot be undone.","Clear count"];
+},function(){
+  var c=cur();c.pos={};c.notes={};persist();renderAll();msg("Count cleared.");
+});
+
+/* ---------- roster editing ---------- */
+$("editRoster").addEventListener("click",function(){
+  editRoster=!editRoster;
+  this.setAttribute("aria-pressed",editRoster?"true":"false");
+  this.textContent=editRoster?"Done editing":"Edit roster";
+  $("resetRoster").hidden=!editRoster;
+  $("editHint").hidden=!editRoster;
+  renderRows();
+});
+confirmButton($("resetRoster"),function(){
+  return ["Restore the original names?","This undoes every name you changed with Edit roster. Your counts are not affected.","Restore names"];
+},function(){
+  roster={};saveRoster();renderRows();msg("Original names restored.");
+});
+
+/* ---------- export ---------- */
+function download(name,text,type){
+  var b=new Blob([text],{type:type}),u=URL.createObjectURL(b),a=document.createElement("a");
+  a.href=u;a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(u);},500);
+}
+function safeName(s){var n=String(s||"").replace(/[^A-Za-z0-9 _-]/g,"").trim().replace(/\s+/g,"-");return n||"whip-count";}
+function ymd(){var d=new Date(),p=function(n){return n<10?"0"+n:""+n;};return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());}
+function csvCell(v){
+  v=String(v);
+  if(/^[=+\-@\t\r]/.test(v))v="'"+v;
+  return '"'+v.replace(/"/g,'""')+'"';
+}
+$("csv").addEventListener("click",function(){
+  var c=cur(),rows=[["District","Senator","Position","Notes"]];
+  orderedRoster().forEach(function(r){
+    var d=r[0];
+    rows.push([d,nameMode==="fl"?fmtFL(parts(d)):fmtLF(parts(d)),c.pos[d]?LABEL[c.pos[d]]:"Unknown",c.notes[d]||""]);
+  });
+  var by=byName.trim(),meta=[];
+  if(by)meta=[["Prepared by",by],["Count",c.name],["Date",ymd()],[]];
+  var text=meta.concat(rows).map(function(r){return r.map(csvCell).join(",");}).join("\r\n")+"\r\n";
+  download(safeName(c.name)+"-"+ymd()+".csv",text,"text/csv");
+  msg("CSV downloaded.");
+});
+function updatePrintHead(){
+  $("printName").textContent=cur().name;
+  $("printDate").textContent=new Date().toLocaleDateString();
+  var by=byName.trim();
+  $("printBy").textContent=by?"Prepared by "+by:"";
+}
+$("print").addEventListener("click",function(){window.print();});
+window.addEventListener("beforeprint",updatePrintHead);
+$("byName").value=byName;
+$("byName").addEventListener("input",function(){byName=this.value.slice(0,80);sset(BYKEY,byName);updatePrintHead();});
+$("backup").addEventListener("click",function(){
+  var data={app:"whipsheet",version:1,exported:new Date().toISOString(),roster:roster,counts:state.counts};
+  download("whip-sheet-backup-"+ymd()+".json",JSON.stringify(data,null,1),"application/json");
+  msg("Backup downloaded.");
+});
+$("restoreFile").addEventListener("change",function(){
+  var f=this.files&&this.files[0],input=this;
+  if(!f)return;
+  if(f.size>5000000){msg("That file is too large to be a backup.");input.value="";return;}
+  var rd=new FileReader();
+  rd.onload=function(){
+    var data=parse(String(rd.result)),added=0,i,c,d;
+    if(!data||data.app!=="whipsheet"||!Array.isArray(data.counts)){msg("That file is not a Whip Sheet backup.");input.value="";return;}
+    for(i=0;i<data.counts.length;i++){
+      c=sanitizeCount(data.counts[i]);
+      if(c){state.counts.push(c);added++;}
+    }
+    var rr=sanitizeRoster(data.roster);
+    for(d in rr){if(!roster[d])roster[d]=rr[d];}
+    saveRoster();
+    if(added){state.current=state.counts[state.counts.length-1].id;}
+    persist();renderAll();
+    msg(added?("Added "+added+" count"+(added===1?"":"s")+" from the backup."):"The backup had no counts to add.");
+    input.value="";
+  };
+  rd.onerror=function(){msg("Could not read that file.");input.value="";};
+  rd.readAsText(f);
+});
+
+/* ---------- start ---------- */
+sset("whipsheet.probe","1");
+$("storewarn").hidden=storageOK;
+renderAll();
+})();
+</script>
+</body>
+</html>

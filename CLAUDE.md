@@ -1,0 +1,25 @@
+# Whip Sheet: notes for Claude
+
+Browser tool: a vote count tracker for the 49 Nebraska senators. Separate repo in Cameron's Toolkit, alongside Bill Compare and NERedliner.
+
+## Rules from the owner
+- Single self-contained `index.html`, runs in the browser, no CDN or npm dependencies. All non-ASCII characters escaped (a server once announced the wrong encoding and garbled them).
+- Counts, notes, names and settings live only in the visitor's localStorage. Nothing is uploaded. Do not add features that send data anywhere.
+- The owner's own name stays off the pages. No "not official" disclaimer. The privacy blurb and roster note at the top of the page were removed at the owner's request (12/19/2026); do not add them back.
+- The footer carries a joke the owner asked for: "Trust at your own peril: a firm yes is only firm until the roll call." Keep it.
+- Google Tag Manager (GTM-58H94WWH) is on every live page, so it is in `index.html` head and body, per the owner's standing rule. Note for the owner: this page records vote counts, so remove GTM here if privacy matters more than analytics.
+- Hosting: GitHub Pages, branch `main`, custom domain `whip.cameronstoolkit.com` (the `CNAME` file). DNS is at Cloudflare, "DNS only" (grey cloud), like the other tools. Keep the descriptive title, meta description and "part of Cameron's Toolkit" footer; they help the page read as legitimate to scanners.
+
+## Decisions (12/19/2026)
+- Roster: 49 seats for the 2027 session, as pasted by the owner (holdovers, re-elected and senators-elect). Party is not shown (the Legislature is nonpartisan). The page does not show holdover/senator-elect status or who a senator replaces; the owner did not want it.
+- Positions: Yes, Lean yes, Undecided, Lean no, No; unmarked means Unknown. Clicking the active position clears it.
+- Thresholds: passage 25, three-fifths 30, cloture and emergency clause 33. These came from memory and are NOT verified against the rules; the owner can edit them on the page, and defaults are restored by "Restore default vote numbers". Check them against the current rules.
+- Names: `parseName` splits "First Last", "Last, First" and handles suffixes and particles (von, van, de la). A two-word last name must be typed as "Pansing Brooks, Patty" in Edit roster. Last-name-only display adds a first initial when another senator's last name is the same or one letter away (both six or more letters), so Andersen and Anderson show as "Andersen, B." and "Anderson, T."; if the initial also matches it falls back to the full first name.
+- Sort: By district, Roll call order (last name, then first name), Reverse roll call (exact reverse). No special ordering for a presiding officer is modeled.
+- Filter "Not a firm yes" hides only Yes; a row stays on screen after it is marked until the list re-renders.
+- Destructive buttons (Delete count, Clear this count, Restore original names, Restore default vote numbers) open a confirmation dialog that says what is lost.
+- "Prepared by": optional, max 80 characters, saved in localStorage. Print shows "Prepared by ..." under the count name and date. CSV gets Prepared by, Count and Date lines above the table only when it is filled in; otherwise the CSV is a plain table. CSV cells starting with = + - @ get a leading apostrophe.
+- Print: forced light palette, hides controls, shows district numbers and the vote numbers, about two pages for 49 senators plus the summary box. Colors are set to print even when the browser's background graphics option is off.
+
+## Testing notes
+Checked in headless Chromium only: marking, totals, filters, search, sort, names, counts, CSV, backup/restore, confirm dialogs, print to PDF, phone widths 320 to 390 with no sideways scroll. In that test browser, data saved just before a page reload was lost in roughly 2 of 18 full runs; a blank page with no code of ours lost it at a similar rate, so it looks like the test browser and not this page. Not yet seen in real Firefox or Safari.
