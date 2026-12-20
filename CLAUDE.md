@@ -13,7 +13,12 @@ Browser tool: a vote count tracker for the 49 Nebraska senators. Separate repo i
 ## Decisions (12/19/2026)
 - Roster: 49 seats for the 2027 session, as pasted by the owner (holdovers, re-elected and senators-elect). Party is not shown (the Legislature is nonpartisan). The page does not show holdover/senator-elect status or who a senator replaces; the owner did not want it.
 - Positions: Yes, Lean yes, Undecided, Lean no, No; unmarked means Unknown. Clicking the active position clears it.
-- Thresholds: passage 25, three-fifths 30, cloture and emergency clause 33. These came from memory and are NOT verified against the rules; the owner can edit them on the page, and defaults are restored by "Restore default vote numbers". Check them against the current rules.
+- Thresholds: passage 25, three-fifths 30, cloture and emergency clause 33. Verified 12/20/2026 against the sources below (all of 49 members elected: majority = 25, three-fifths = 29.4 so 30, two-thirds = 32.7 so 33). The owner can edit them on the page, and defaults are restored by "Restore default vote numbers".
+  - Passage, majority of members elected: Nebraska Constitution Art. III-13.
+  - Emergency clause, two-thirds of members elected: Art. III-27.
+  - Veto override, three-fifths of members elected: Art. IV-15. (Three-fifths for constitutional amendments, Art. XVI-1, was not re-checked.)
+  - Cloture, two-thirds of the elected members: Rule 7, Sec. 10(b), Rules of the 109th Legislature (2025-26). A 2025 rule change about "present, not voting" did not change the cloture number.
+  - RECHECK in January 2027: the 110th Legislature adopts its own rules for 2027-28, so the cloture number is a rule, not constitutional, and could change. The other numbers are constitutional.
 - Names: `parseName` splits "First Last", "Last, First" and handles suffixes and particles (von, van, de la). A two-word last name must be typed as "Pansing Brooks, Patty" in Edit roster. Last-name-only display adds a first initial when another senator's last name is the same or one letter away (both six or more letters), so Andersen and Anderson show as "Andersen, B." and "Anderson, T."; if the initial also matches it falls back to the full first name.
 - Sort: By district, Roll call order (last name, then first name), Reverse roll call (exact reverse). No special ordering for a presiding officer is modeled.
 - Filter "Not a firm yes" hides only Yes; a row stays on screen after it is marked until the list re-renders.

@@ -21,6 +21,6 @@ Everything is saved in the visitor's browser (localStorage). Nothing is sent to 
 `index.html` is the whole tool: one self-contained file with no outside libraries. Edit it directly. `CNAME` sets the custom domain. `README.md` and `CLAUDE.md` are excluded from the website by `_config.yml`.
 
 ## Still to do
-- Check the vote thresholds against the current rules of the Legislature and the state constitution before relying on them.
+- Vote thresholds were checked 12/20/2026 against the state constitution and the 109th Legislature's rules (see CLAUDE.md). Recheck the cloture number once the 110th Legislature adopts its rules in January 2027.
 - Roster is as supplied on 12/19/2026 for the 2027 session. Update it in `index.html` (the `ROSTER` list, first name and last name) if membership changes.
 - Only checked in Chromium (light, dark, phone widths). Not yet seen in real Firefox or Safari.
