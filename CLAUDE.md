@@ -26,7 +26,7 @@ Browser tool: a vote count tracker for the 49 Nebraska senators. Separate repo i
 - Filter "Not a firm yes" hides only Yes; a row stays on screen after it is marked until the list re-renders.
 - Destructive buttons (Delete count, Clear this count, Restore original names) open a confirmation dialog that says what is lost.
 - "Prepared by": optional, max 80 characters, saved in localStorage. Print shows "Prepared by ..." under the count name and date. CSV gets Prepared by, Count and Date lines above the table only when it is filled in; otherwise the CSV is a plain table. CSV cells starting with = + - @ get a leading apostrophe.
-- Print: forced light palette, hides controls, shows district numbers and the vote numbers, about two pages for 49 senators plus the summary box. Colors are set to print even when the browser's background graphics option is off.
+- Print: forced light palette, hides controls, (12/21/2026, owner's request) fits one page: compact summary, senators in two columns (one line each: district, name, position), a `*` after the name of any senator with a note, and all notes listed below the names (`#printNotes`, built by `renderPrintNotes()`). Many long notes may spill to a second page. Colors are set to print even when the browser's background graphics option is off.
 
 ## Testing notes
 Checked in headless Chromium only: marking, totals, filters, search, sort, names, counts, CSV, backup/restore, confirm dialogs, print to PDF, phone widths 320 to 390 with no sideways scroll. In that test browser, data saved just before a page reload was lost in roughly 2 of 18 full runs; a blank page with no code of ours lost it at a similar rate, so it looks like the test browser and not this page. Not yet seen in real Firefox or Safari.

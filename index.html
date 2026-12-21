@@ -89,32 +89,48 @@ input[type=text],input[type=search],input[type=number],select{background:var(--b
 .sb.on.pos-n{background:var(--n-bg);color:var(--n-fg);border-color:var(--n-bg)}
 .sb.on{font-weight:600}
 .note{width:100%}
-.pos-print,.note-print,.print-head,.need-print{display:none}
+.pos-print,.note-print,.print-head,.need-print,.star,#printNotes{display:none}
 #printBy:empty{display:none}
 .empty{padding:20px;text-align:center;color:var(--muted)}
 .foot{margin-top:24px;font-size:13px;color:var(--muted)}
 @media (max-width:760px){.row{grid-template-columns:1fr}input[type=text],input[type=search],input[type=number],select{font-size:16px}}
-@page{margin:.6in}
+@page{margin:.5in}
 @media print{
 :root,:root[data-theme="dark"],:root:not([data-theme="light"]){--bg:#fff;--panel:#fff;--line:#999;--fg:#000;--muted:#333;--y-bg:#1b6e3f;--ly-bg:#cfe9d8;--u-bg:#e3e6eb;--ln-bg:#f5d7cf;--n-bg:#a33a22;--x-bg:#c5cad3;--ok:#000;--near:#000;--short:#000}
 body{background:#fff;color:#000;font-size:10.5pt}
 main{max-width:none;padding:0}
-h1{font-size:18pt}
-.theme-btn,.toolbar,#msg,.seg,.note,.noprint,.need input,.warn,.foot,#editHint{display:none!important}
-.print-head{display:block;margin:0 0 8px;font-size:12pt}
-.panel{padding:8px 10px;margin:0 0 8px;break-inside:avoid}
-.thr{gap:8px;margin-top:8px}
-.tbox{padding:6px 8px}
+h1{font-size:15pt;margin:0 0 2pt}
+.top{margin:0 0 2pt}
+.theme-btn,.toolbar,#msg,.seg,.note,.noprint,.need input,.warn,.foot,#editHint,.tail,.note-print{display:none!important}
+.print-head{display:block;margin:0 0 5pt;font-size:10pt;line-height:1.3}
+.panel{padding:4pt 8pt;margin:0 0 6pt;break-inside:avoid}
+#summary h2{font-size:10pt;margin:0 0 4pt}
+.bar{height:8px;border-radius:3px}
 .bar span,.sw{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.legend{margin:4pt 0 0;gap:1pt 10pt;font-size:8pt;line-height:1.25}
+.legend li{gap:3pt}
+.sw{width:8px;height:8px}
+.thr{grid-template-columns:repeat(3,1fr);gap:6pt;margin-top:5pt}
+.tbox{padding:3pt 5pt;border-radius:4px;line-height:1.25}
+.tbox h3{font-size:8.5pt}
+.tbox .muted{font-size:7pt;margin:0 0 1pt}
+.need{font-size:8pt;margin:0 0 1pt;gap:4pt}
 .need-print{display:inline;font-weight:600}
-#list{gap:0}
-.tier{break-after:avoid;margin:8px 0 2px;font-size:10pt;color:#000}
-.row{grid-template-columns:2.2fr 1fr 2.4fr;border:0;border-bottom:1px solid #bbb;border-radius:0;padding:3px 4px;gap:6px;break-inside:avoid}
-.dist{display:inline;flex:none;width:auto;height:auto;min-width:22px;border:0;background:none;font-weight:400;color:#333;font-size:10pt}
-.who{gap:4px}
-.name{font-weight:600}
-.pos-print{display:block;font-weight:600}
-.note-print{display:block;font-size:9.5pt}
+.tline{font-size:7.5pt}
+.tstat{font-size:8pt;margin:2pt 0 0}
+#list{display:block;column-count:2;column-gap:20pt;gap:0}
+.tier{break-after:avoid;margin:5pt 0 1pt;font-size:8.5pt;color:#000}
+.tier:first-child{margin-top:0}
+.row{display:grid;grid-template-columns:1fr auto;border:0;border-bottom:1px solid #ccc;border-radius:0;padding:1pt 2pt;gap:6pt;line-height:1.2;break-inside:avoid}
+.dist{display:inline-block;flex:none;width:auto;height:auto;min-width:16pt;border:0;background:none;font-weight:400;color:#333;font-size:9pt}
+.who{gap:3pt}
+.name{font-weight:600;font-size:9.5pt}
+.star.on{display:inline;font-weight:700;font-size:9.5pt}
+.pos-print{display:block;font-weight:600;font-size:9pt;text-align:right;white-space:nowrap}
+#printNotes{display:block;margin-top:8pt;border-top:1px solid #999;padding-top:4pt;font-size:9pt}
+#printNotes:empty{display:none}
+#printNotes h3{margin:0 0 2pt;font-size:9.5pt;break-after:avoid}
+#printNotes p{margin:0 0 2pt;break-inside:avoid}
 }
 </style>
 </head>
@@ -189,6 +205,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <p id="editHint" class="muted" hidden>Type each name as "First Last". For a last name of two words, type it as "Pansing Brooks, Patty".</p>
 <p id="workHint" class="muted noprint" hidden>Work mode is on: senators with no position or undecided stay at the top, leans sit just above the firm votes, and firm yes and firm no move to the bottom. Click a position again to clear it and move the senator back up. Print and CSV follow this order.</p>
 <div id="list"></div>
+<div id="printNotes"></div>
 
 <div class="panel noprint" style="margin-top:14px">
 <h2>Save and share</h2>
@@ -537,6 +554,7 @@ function buildRow(r,d,name,p,note){
     info.appendChild(el("div","name",name));
   }
   who.appendChild(dist);who.appendChild(info);
+  var star=el("span","star"+(note?" on":""),"*");star.setAttribute("aria-hidden","true");who.appendChild(star);
   var seg=el("div","seg");seg.setAttribute("role","group");seg.setAttribute("aria-label","Position of "+name);
   POS.forEach(function(o){
     var b=el("button","sb pos-"+o.k+(p===o.k?" on":""),o.label);
@@ -544,7 +562,7 @@ function buildRow(r,d,name,p,note){
     b.setAttribute("aria-pressed",p===o.k?"true":"false");
     seg.appendChild(b);
   });
-  var tail=el("div");
+  var tail=el("div","tail");
   var n=el("input","note");n.type="text";n.maxLength=500;n.placeholder="Notes";n.value=note;
   n.setAttribute("aria-label","Notes for "+name);n.setAttribute("data-d",String(d));
   tail.appendChild(n);tail.appendChild(el("div","note-print",note));
@@ -577,6 +595,21 @@ function renderRows(){
   else list.appendChild(frag);
   $("shown").textContent="Showing "+shown+" of "+TOTAL;
   $("printName").textContent=c.name;
+  renderPrintNotes();
+}
+/* Print only: the senators who have notes, listed under the names (their rows carry an asterisk). */
+function renderPrintNotes(){
+  var box=$("printNotes"),c=cur(),ix=nameIndex(),rows=$("list").querySelectorAll(".row"),i,d,n=0;
+  box.textContent="";
+  for(i=0;i<rows.length;i++){
+    d=+rows[i].getAttribute("data-d");
+    if(!c.notes[d])continue;
+    if(!n)box.appendChild(el("h3",null,"* Notes"));
+    n++;
+    var p=el("p");p.appendChild(el("strong",null,d+" "+shownName(d,ix)));
+    p.appendChild(document.createTextNode(": "+c.notes[d]));
+    box.appendChild(p);
+  }
 }
 
 /* ---------- events: list ---------- */
@@ -610,6 +643,8 @@ $("list").addEventListener("input",function(e){
   var d=t.getAttribute("data-d"),c=cur(),row=t.closest(".row");
   if(t.value)c.notes[d]=t.value;else delete c.notes[d];
   row.querySelector(".note-print").textContent=t.value;
+  row.querySelector(".star").classList.toggle("on",!!t.value);
+  renderPrintNotes();
   persist();
 });
 $("list").addEventListener("change",function(e){
