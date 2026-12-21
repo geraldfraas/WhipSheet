@@ -150,8 +150,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="bar" id="bar" aria-hidden="true"></div>
 <ul class="legend" id="legend"></ul>
 <div class="thr" id="thr"></div>
-<p class="muted noprint" style="margin:10px 0 0">The numbers needed are editable. Confirm them against the current rules of the Legislature and the state constitution. "Blocks at" is how many senators voting no, or not voting, stop the vote.
-<button id="resetTh" class="btn" type="button" style="margin-left:8px" title="Sets the votes needed back to 25, 30 and 33">Restore default vote numbers</button></p>
 </div>
 
 <div id="msg" role="status" aria-live="polite"></div>
@@ -210,7 +208,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <p class="muted" style="margin:8px 0 0">Your counts live only in this browser on this computer. Clearing site data erases them, so use Backup now and then. Restore adds the counts from a backup file and keeps the ones you already have.</p>
 </div>
 
-<p class="foot">A tracking aid only. Positions are whatever you record; nothing here is looked up or verified. Trust at your own peril: a firm yes is only firm until the roll call.</p>
+<p class="foot">A tracking aid only. Positions are whatever you record; nothing here is looked up or verified. Trust at your own peril: a firm yes is only firm until the roll is called.</p>
 <p class="foot">Whip Sheet is part of <a href="https://cameronstoolkit.com/" rel="noopener">Cameron's Toolkit</a>.</p>
 <style>.toolkit-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;margin:12px 0 24px}.toolkit-actions a.contact{display:inline-block;background:var(--panel,#fff);color:var(--fg,#1a2230);border:1px solid var(--line,#d5d9e0);border-radius:8px;padding:7px 14px;font-size:14px;line-height:20px;text-decoration:none}.toolkit-actions a.contact:hover{border-color:var(--accent,#1f4e8c)}@media print{.toolkit-actions{display:none}}</style>
 <div class="toolkit-actions">
@@ -494,7 +492,7 @@ function tally(c){
 function statusFor(need,yes,lean){
   if(yes>=need)return {cls:"ok",text:"Reached with firm yes votes"};
   if(lean>=need)return {cls:"near",text:"Within reach: "+(need-yes)+" more firm yes needed"};
-  return {cls:"short",text:"Short by "+(need-lean)+" even if every lean comes yes"};
+  return {cls:"short",text:"Short by "+(need-lean)+" even if every lean holds true"};
 }
 function renderSummary(){
   var c=cur(),t=tally(c),bar=$("bar"),lg=$("legend"),thr=$("thr");
@@ -641,12 +639,6 @@ $("thr").addEventListener("change",function(e){
   if(!isFinite(v)||v<1)v=TH_DEFAULT[key];
   thresholds[key]=Math.min(TOTAL,v);
   saveThresholds();renderSummary();
-});
-confirmButton($("resetTh"),function(){
-  return ["Restore the default vote numbers?","This sets the votes needed back to "+TH_DEFAULT.pass+" for passage, "+TH_DEFAULT.three5+" for three-fifths, and "+TH_DEFAULT.cloture+" for cloture and the emergency clause. Your counts are not affected.","Restore numbers"];
-},function(){
-  var k;for(k in TH_DEFAULT)thresholds[k]=TH_DEFAULT[k];
-  saveThresholds();renderSummary();msg("Default vote numbers restored.");
 });
 
 /* ---------- events: counts ---------- */
