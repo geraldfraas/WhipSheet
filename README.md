@@ -10,6 +10,7 @@ Live at https://whip.cameronstoolkit.com/ (GitHub Pages, branch `main`, domain s
 - Several named counts (one per bill), duplicate a count for what-ifs.
 - Name display: First Last, Last First, or last name only (a first initial is added when two last names are alike, for example Andersen and Anderson).
 - Sort by district, roll call order (last name A to Z) or reverse roll call.
+- Work mode (checkbox): firm yes and firm no move to the bottom, leans sit directly above them, and senators with no position or undecided stay at the top, so a group can work down the list and revisit leans. Print and CSV follow the same order.
 - Filter by position, "Not a firm yes", or "Has notes"; search by name, district or notes.
 - CSV download, print, and backup/restore of all counts as a file.
 - Optional "Prepared by" name or organization, shown at the top of printouts and at the top of the CSV.
