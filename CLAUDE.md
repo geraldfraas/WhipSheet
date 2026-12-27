@@ -30,3 +30,6 @@ Browser tool: a vote count tracker for the 49 Nebraska senators. Separate repo i
 
 ## Testing notes
 Checked in headless Chromium only: marking, totals, filters, search, sort, names, counts, CSV, backup/restore, confirm dialogs, print to PDF, phone widths 320 to 390 with no sideways scroll. In that test browser, data saved just before a page reload was lost in roughly 2 of 18 full runs; a blank page with no code of ours lost it at a similar rate, so it looks like the test browser and not this page. Not yet seen in real Firefox or Safari.
+
+## Shared look (12/27/2026)
+At the owner's approval the page uses the home page (Tactile) theme via the shared toolkit.css / toolkit.js (inlined in index.html), with one "Are You Sure?" pop-up style. Screen only; print is unchanged.
